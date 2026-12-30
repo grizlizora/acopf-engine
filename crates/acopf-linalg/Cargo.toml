@@ -1,0 +1,18 @@
+[package]
+name = "acopf-linalg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[features]
+default = ["wgpu-gpu"]
+wgpu-gpu = ["dep:acopf-gpu"]
+cpp-gpu = []
+accelerate-blas = []
+openblas = []
+
+[dependencies]
+acopf-core = { path = "../acopf-core" }
+acopf-gpu = { path = "../acopf-gpu", optional = true }
+rayon = { workspace = true }

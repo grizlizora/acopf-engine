@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+          - name: macOS ARM64
+            os: macos-latest
+          - name: Windows x86_64
+            os: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch PGLib-OPF v23.07 benchmark grids
+        run: git clone --depth 1 --branch v23.07 https://github.com/power-grid-lib/pglib-opf.git data/pglib-opf
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Cache Cargo artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-cargo-
+
+      - name: Build release CLI & FFI
+        run: cargo build --release -p acopf-cli -p acopf-ffi
+
+      - name: Run Rust workspace test suite
+        run: cargo test --workspace --tests
+
+      - name: Run Python pytest & SymPy formal proofs (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet pytest sympy
+          PYTHONPATH="$PWD/python" .venv/bin/pytest -q python/tests
+          .venv/bin/python python/prove_p1_h1_invariants.py
+
+      - name: Run Python pytest & SymPy formal proofs (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .venv\Scripts\pip.exe install --quiet pytest sympy
+          $env:PYTHONPATH = "$PWD\python"
+          .venv\Scripts\pytest.exe -q python/tests
+          .venv\Scripts\python.exe python/prove_p1_h1_invariants.py
+
+      - name: Run Node TypeScript MCP server tests
+        run: node --experimental-strip-types --test mcp/test/mcp_server.test.ts

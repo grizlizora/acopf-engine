@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "baseline_sha": "40dde58",
+  "zero_posthoc_offset": true,
+  "ipm_accepted": false,
+  "p1_accepted": false,
+  "p1_alm_accepted": false,
+  "ipm_telemetry": {
+    "split_id": "pglib-lgfo-v3",
+    "n_cases": 14,
+    "wins": 0,
+    "losses": 0,
+    "sign_test_p": 1.0,
+    "median_gain": 0.0,
+    "trimmed_mean_gain": 0.0,
+    "worst_regression": 0.0,
+    "canary_max_gain": 4.0
+  },
+  "p1_telemetry": null,
+  "p1_alm_telemetry": {
+    "split_id": "pglib-lgfo-v3",
+    "n_cases": 6,
+    "wins": 0,
+    "losses": 0,
+    "sign_test_p": 1.0,
+    "median_gain": 0.0,
+    "trimmed_mean_gain": 0.0,
+    "worst_regression": 0.0,
+    "canary_max_gain": 0.0
+  },
+  "profile": {
+    "ipm": {
+      "reg_warm_decay": 0.25,
+      "reg_init_dh": 0.0001,
+      "reg_grow_early": 8.0,
+      "reg_div_last": 3.0,
+      "reg_clean_decay": 0.5,
+      "guided_kkt_gate": 0.25,
+      "sigma_aff_slope": 0.45,
+      "sigma_reg_floor": 0.1,
+      "mcc_step_boost": 0.12,
+      "mcc_accept_delta": 0.04
+    },
+    "p1": {
+      "alpha_init": 0.95,
+      "alpha_grow": 1.04,
+      "alpha_max": 1.6,
+      "alpha_decay": 0.68,
+      "cfm_beta_cap": 0.8,
+      "w_p": 0.5,
+      "w_q": 0.18,
+      "w_mw": 0.22,
+      "w_th": 0.1,
+      "cong_edge_scale": 0.01
+    },
+    "p1_alm": {
+      "flow_thr": 0.8,
+      "ang_thr": 0.65,
+      "rho_init_scale": 1.0,
+      "eps_g_init": 0.1,
+      "eps_g_decay": 0.7,
+      "lbfgs_bt": 0.4,
+      "rho_grow_hi": 2.0,
+      "rho_grow_lo": 1.2
+    }
+  },
+  "sha256": "a77550cd34d15d440e08abed7bb9e6944cb457512e510ef79fc03d2c0e632b9f"
+}

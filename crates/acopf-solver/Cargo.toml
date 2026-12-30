@@ -1,0 +1,18 @@
+[package]
+name = "acopf-solver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["wgpu-gpu"]
+wgpu-gpu = ["acopf-linalg/wgpu-gpu", "dep:acopf-gpu"]
+
+[dependencies]
+acopf-core = { path = "../acopf-core" }
+acopf-gpu = { path = "../acopf-gpu", optional = true }
+acopf-linalg = { path = "../acopf-linalg" }
+rayon = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

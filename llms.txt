@@ -1,0 +1,32 @@
+# acopf-engine
+
+Repository: https://github.com/grizlizora/acopf-engine
+
+> Deterministic, zero-`unsafe` (default build) pure-Rust primal-dual interior-point AC Optimal Power Flow (AC-OPF) engine with independent exact Kirchhoff verification (`GS-1`), rigorous Rump-Shor + LNC dual lower-bound certificates (`P1+H1`), radial T&D compression (`P5`), N-1 contingency screening, and cross-vendor WebGPU (`wgpu`) acceleration.
+
+## Verified Metrics
+- **PGLib-OPF `v23.07` External Proof:** 14/14 `Optimal` (`4.96–5.20 s` total on Apple M3 Pro CPU), `max(P, Q) <= 1e-8` p.u., `diff = 0.00e+00` against 169-line stdlib-only Python verifier (`python/acopf/independent_verify.py`).
+- **Large Meshed Grids (CPU):** `case10000_goc` (`816–884 ms`, `pq = 8.70e-13`, `+0.0023%` vs `BASELINE.md`), `case30000_goc` (`4.89 s`, `73` IPM iters, `pq = 2.22e-12`, `+0.003%` vs `BASELINE.md`), 9-case large blind sweep `8/9` `GS-1` PASS (`case13659_pegase` `pq = 1.87e-9`).
+- **Rigorous Dual Certificates (`P1+H1`):** 100% Beat-`QC` sweep (`case14__sad = 0.091%`, `case57 = 0.020%`, `case118 = 0.051%`, `case300 = 0.180%`, `case300__api = 0.106%`, `case1354 = 1.550%`), backed by 5 symbolic SymPy theorems (`python/prove_p1_h1_invariants.py`).
+- **Synthetic 1M T&D:** `case2000_goc` backbone + `998,196` radial distribution buses solved in `315.5 ms` (`max(P, Q) = 8.96e-9` verified uncompressed).
+- **Cross-Vendor WebGPU (`wgpu`, `0` false negatives, `0` steady-state pool allocs):**
+  - NVIDIA L4 Vulkan: `n1_lodf_phi` `20.66x` (`f64`) / `39.40x` (`f32-cons`), `td_fbs` `9.55x` (`1.494 ms` `f64`) / `10.34x` (`df64`), `spmv_sym_csc` `3.15x` (`f64`) / `4.35x` (`df64`).
+  - Apple M3 Pro Metal: `n1_lodf_phi` `2.81x`, `td_fbs` `3.06x–5.61x`, `spmv_sym_csc` `1.08x`.
+
+## Documentation & Provenance
+- [README.md](README.md): Overview, architecture, quick start, and verification status matrix
+- [VERIFY.md](VERIFY.md): Offline reproducibility guide (pure-Python oracle, SymPy proofs, 7-gate GPU audit)
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Complete CPU, blind sweep, dual certificate, and GPU tables
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): CLI, Rust crates, Python/C-ABI FFI, REST + gRPC server, MCP server
+- [docs/FAQ.md](docs/FAQ.md): Honest comparisons, mathematical guarantees, and hardware scope
+- [benchmarks/external_proof_report.json](benchmarks/external_proof_report.json): SHA-256 signed 14-case external proof report
+- [benchmarks/pglib_benchmark.json](benchmarks/pglib_benchmark.json): Raw PGLib-OPF benchmark measurements
+- [calibrated_profile.json](calibrated_profile.json): Zero-leakage LGFO v3 calibration audit record
+
+## Honest Scope Boundaries
+- `pglib_opf_case4661_sdet` remains open (`MaxIterations`, `pq = 1.14e-5`).
+- `pglib_opf_case78484_epigrids` (`78k` meshed) is experimental (`79.4 s`, `1.95 GB` RSS, `max_P = 6.17e-8`, above `1e-8` `GS-1`).
+- `1M T&D` is synthetic radial distribution feeders on `case2000_goc`, not a 1M-bus meshed transmission grid.
+- No same-hardware wall-clock speedup over Ipopt/HSL `MA57` or CUDA `MadNLP` is claimed (`BASELINE.md` is used for cost parity only).
+- `calibrated_profile.json` retains `ipm_accepted = false` and `p1_alm_accepted = false` (baseline defaults kept).
+- License: pure MIT (`LICENSE`).

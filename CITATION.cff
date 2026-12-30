@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use acopf-engine in academic or engineering work, please cite it as below."
+type: software
+title: "acopf-engine"
+version: "0.1.0"
+date-released: "2026-12-30"
+license: "MIT"
+repository-code: "https://github.com/grizlizora/acopf-engine"
+authors:
+  - family-names: "Vaida"
+    given-names: "Roman"
+abstract: >-
+  Deterministic, zero-unsafe (default build) pure-Rust primal-dual interior-point
+  AC Optimal Power Flow (AC-OPF) engine with sparse supernodal SQD LDL^T
+  factorization, independent exact Kirchhoff verification (GS-1), rigorous
+  Rump-Shor and LNC dual lower-bound certificates (P1+H1), wave-parallel radial
+  T&D compression (P5), N-1 contingency screening, and cross-vendor WebGPU (wgpu)
+  f64/df64 acceleration.
+keywords:
+  - ac-opf
+  - optimal-power-flow
+  - power-systems
+  - interior-point-method
+  - sparse-linear-algebra
+  - dual-certificates
+  - kirchhoff-verification
+  - rust
+  - webgpu
+  - wgpu
+  - pglib-opf
+  - contingency-screening

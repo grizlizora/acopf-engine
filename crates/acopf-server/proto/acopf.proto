@@ -1,0 +1,22 @@
+// `grpc_bridge.rs` implements this service contract using length-prefixed JSON-over-TCP framing:
+// Request:  [method_u8 (1=Health, 2=Solve, 3=Verify), compressed=0, len_be_u32, json_payload...]
+// Response: [compressed=0, len_be_u32, GrpcEnvelope{ok, data, error} json_payload...]
+syntax = "proto3";
+package acopf.v1;
+
+service AcOpfService {
+  rpc Health (HealthRequest) returns (HealthEnvelope);
+  rpc Solve (SolveRequest) returns (SolveEnvelope);
+  rpc Verify (VerifyRequest) returns (VerifyEnvelope);
+}
+
+message HealthRequest {}
+message HealthData { string service = 1; string status = 2; }
+message HealthEnvelope { bool ok = 1; HealthData data = 2; string error = 3; }
+
+message SolveRequest { string path = 1; string config = 2; }
+message SolveData { string solution = 1; string verification = 2; }
+message SolveEnvelope { bool ok = 1; SolveData data = 2; string error = 3; }
+
+message VerifyRequest { string path = 1; string solution = 2; }
+message VerifyEnvelope { bool ok = 1; string data = 2; string error = 3; }

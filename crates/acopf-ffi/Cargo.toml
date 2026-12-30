@@ -1,0 +1,21 @@
+[package]
+name = "acopf-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "acopf"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+python = ["dep:pyo3"]
+
+[dependencies]
+acopf-core = { path = "../acopf-core" }
+acopf-gpu = { path = "../acopf-gpu" }
+acopf-solver = { path = "../acopf-solver" }
+serde.workspace = true
+serde_json.workspace = true
+pyo3 = { version = "0.24", features = ["extension-module"], optional = true }

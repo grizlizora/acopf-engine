@@ -1,0 +1,12 @@
+case,feasible_gs1,cost,baseline_ipopt_cost,gap_vs_baseline_pct,wall_time_ms,iters_coarse_ipm,iters_ipm,iters_pdas,woodbury_updates,max_pq_mismatch,warmstart_gate
+pglib_opf_case14_ieee,True,2178.08,2178.1,-0.0009,1.31,0,7,2,1,8.132383655379272e-15,cold_start
+pglib_opf_case14_ieee__api,True,5999.36,5999.4,-0.0006,0.53,0,12,0,0,1.84297022087776e-14,cold_start
+pglib_opf_case14_ieee__sad,True,2776.79,2776.8,-0.0004,0.54,0,14,0,0,2.886579864025407e-15,cold_start
+pglib_opf_case30_ieee,True,8208.52,8208.5,0.0002,1.77,0,7,6,2,6.839667721081355e-13,cold_start
+pglib_opf_case118_ieee,True,97213.61,97214.0,-0.0004,6.23,0,14,1,1,6.705747068735946e-14,cold_start
+pglib_opf_case118_ieee__api,True,249614.52,249610.0,0.0018,10.22,0,22,5,3,6.972075694555713e-12,cold_start
+pglib_opf_case118_ieee__sad,True,105155.05,105160.0,-0.0047,6.52,0,17,0,0,7.2730710343194e-13,cold_start
+pglib_opf_case300_ieee,True,565219.99,565220.0,-0.0,12.65,0,14,0,0,5.442313266712517e-13,cold_start
+pglib_opf_case300_ieee__api,True,686040.71,686040.0,0.0001,12.15,0,14,0,0,7.806799651177698e-11,cold_start
+pglib_opf_case300_ieee__sad,True,565704.32,565700.0,0.0008,13.5,0,16,0,0,8.046896482483135e-13,cold_start
+pglib_opf_case1354_pegase,True,1258844.0,1258800.0,0.0035,98.07,0,23,0,0,3.8977709948539996e-12,cold_start

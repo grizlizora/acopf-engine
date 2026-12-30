@@ -1,0 +1,43 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "acopf-engine",
+  "version": "0.1.0",
+  "description": "Deterministic, zero-unsafe (default build) pure-Rust primal-dual interior-point AC Optimal Power Flow (AC-OPF) engine with exact Kirchhoff verification, rigorous Rump-Shor + LNC dual lower-bound certificates, radial T&D compression, N-1 contingency screening, and cross-vendor WebGPU (wgpu) acceleration.",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/grizlizora/acopf-engine",
+  "datePublished": "2026-12-30",
+  "programmingLanguage": [
+    "Rust",
+    "Python",
+    "TypeScript",
+    "C++",
+    "WGSL"
+  ],
+  "operatingSystem": [
+    "Linux",
+    "macOS",
+    "Windows"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Roman",
+      "familyName": "Vaida"
+    }
+  ],
+  "keywords": [
+    "ac-opf",
+    "optimal-power-flow",
+    "power-systems",
+    "interior-point-method",
+    "sparse-linear-algebra",
+    "dual-certificates",
+    "kirchhoff-verification",
+    "rust",
+    "webgpu",
+    "wgpu",
+    "pglib-opf",
+    "contingency-screening"
+  ]
+}

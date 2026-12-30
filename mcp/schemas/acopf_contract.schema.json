@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acopf-engine.local/schemas/acopf_contract.schema.json",
+  "title": "AC-OPF Engine SSOT Contract (U5)",
+  "type": "object",
+  "properties": {
+    "SolverConfig": {
+      "type": "object",
+      "properties": {
+        "tol_feasibility": { "type": "number", "default": 1e-10 },
+        "tol_optimality": { "type": "number", "default": 1e-8 },
+        "max_ipm_iters": { "type": "integer", "default": 100 },
+        "max_pdas_iters": { "type": "integer", "default": 25 },
+        "enable_td_envelope": { "type": "boolean", "default": true },
+        "enable_fas_warmstart": { "type": "boolean", "default": false },
+        "fas_min_buses": { "type": "integer", "default": 15000 },
+        "enable_pdas_polish": { "type": "boolean", "default": true },
+        "enable_lyapunov_bus": { "type": "boolean", "default": true },
+        "enable_t_dual": { "type": "boolean", "default": true },
+        "enable_p1_certificate": { "type": "boolean", "default": false },
+        "enable_p4_island_guard": { "type": "boolean", "default": true },
+        "enable_p7_load_shed_escalation": { "type": "boolean", "default": true },
+        "p6_sheaf_mode": { "type": "string", "enum": ["off", "distributed_multi_area"], "default": "off" },
+        "include_branch_flows": { "type": ["boolean", "null"], "default": null },
+        "gpu_mode": { "type": "string", "enum": ["auto", "cpu", "gpu"], "default": "auto" },
+        "seed": { "type": "integer", "default": 42 }
+      }
+    },
+    "VerificationReport": {
+      "type": "object",
+      "required": ["feasible", "has_nan_or_inf", "max_p_mismatch", "max_q_mismatch", "total_cost"],
+      "properties": {
+        "feasible": { "type": "boolean" },
+        "has_nan_or_inf": { "type": "boolean" },
+        "max_p_mismatch": { "type": "number" },
+        "mean_p_mismatch": { "type": "number" },
+        "max_q_mismatch": { "type": "number" },
+        "mean_q_mismatch": { "type": "number" },
+        "max_vm_violation": { "type": "number" },
+        "max_pg_violation": { "type": "number" },
+        "max_qg_violation": { "type": "number" },
+        "max_thermal_violation": { "type": "number" },
+        "max_angle_violation": { "type": "number" },
+        "ref_angle_violation": { "type": "number" },
+        "total_cost": { "type": "number" },
+        "worst_bus_id": { "type": "integer" },
+        "worst_branch_idx": { "type": ["integer", "null"] },
+        "failure_reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

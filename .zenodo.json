@@ -1,0 +1,23 @@
+{
+  "title": "acopf-engine: Deterministic Rust/WebGPU AC Optimal Power Flow Engine with Exact Kirchhoff Verification and Rigorous Dual Certificates",
+  "upload_type": "software",
+  "description": "Deterministic, zero-unsafe (default build) pure-Rust primal-dual interior-point AC Optimal Power Flow (AC-OPF) engine featuring sparse supernodal SQD LDL^T factorization, independent exact Kirchhoff verification (GS-1), Rump-Shor + LNC dual lower-bound certificates (P1+H1) backed by 5 symbolic SymPy theorems, radial T&D compression (P5), N-1 contingency screening, cross-vendor WebGPU (wgpu) f64/df64 kernels, Python/C-ABI FFI, REST/gRPC serving, and an MCP server.",
+  "creators": [
+    {
+      "name": "Vaida, Roman"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "ac-opf",
+    "optimal-power-flow",
+    "power-systems",
+    "interior-point-method",
+    "sparse-linear-algebra",
+    "dual-certificates",
+    "kirchhoff-verification",
+    "rust",
+    "webgpu",
+    "pglib-opf"
+  ]
+}
